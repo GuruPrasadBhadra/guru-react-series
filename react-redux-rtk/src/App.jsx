@@ -1,9 +1,14 @@
-import React from 'react'
+import React from "react";
+import AddTodo from "./components/AddTodo";
+import TodoItem from "./components/TodoItem";
 
 const App = () => {
   return (
-    <div>App</div>
-  )
-}
+    <>
+      <AddTodo />
+      <TodoItem />
+    </>
+  );
+};
 
-export default App
+export default App;
