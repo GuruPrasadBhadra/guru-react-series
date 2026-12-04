@@ -3,13 +3,13 @@ import config from "../../conf/config";
 import { Client, Account, ID } from "appwrite";
 
 class AuthService {
-  Client = new Client();
+  client = new Client();
   account;
   constructor() {
-    this.Client.setEndpoint(config.appwriteEndPoint).setProject(
+    this.client.setEndpoint(config.appwriteEndPoint).setProject(
       config.appwriteProjectId,
     );
-    this.account = new Account(this.Client);
+    this.account = new Account(this.client);
   }
 
   //signup method
@@ -24,12 +24,13 @@ class AuthService {
       );
       if (userAccount) {
         //call login method or whatever you want
-        this.login({ email, password });
+        //old code ---- this.login({ email, password });
+         return await this.login({ email, password });
       } else {
         return userAccount;
       }
     } catch (error) {
-      throw error;
+      console.log(error)
     }
   }
 
@@ -37,28 +38,40 @@ class AuthService {
 
   async login({ email, password }) {
     try {
+      console.log(email,password)
       return await this.account.createEmailPasswordSession({ email, password });
     } catch (error) {
-      throw error;
+      console.log(error)
     }
   }
 
   // check user login
 
+  // async getCurrentUser() {
+  //   try {
+  //     return await this.account.get();
+  //   } catch (error) {
+  //     //console.log(error)
+  //      return null;
+  //   }
+  //   return null;
+  // }
+
   async getCurrentUser() {
-    try {
-      return await this.account.get();
-    } catch (error) {
-      throw error;
-    }
+  try {
+    const user = await this.account.get();
+    return user;
+  } catch (error) {
+    console.log("No active Appwrite session");
     return null;
   }
+}
 
   async logout() {
     try {
-      await this.account.deleteSessions();
+     return await this.account.deleteSessions();
     } catch (error) {
-      throw error;
+      console.log(error)
     }
   }
 }

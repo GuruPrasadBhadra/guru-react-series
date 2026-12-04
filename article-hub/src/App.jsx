@@ -4,30 +4,41 @@ import { Header, Footer } from "./components/Index";
 import { useDispatch } from "react-redux";
 import authService from "./appwrite/services/authService";
 import { login, logout } from "./slices/authslice";
-
+import { Outlet } from "react-router-dom";
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const dispatch = useDispatch();
 
+  // useEffect(() => {
+  //   authService
+  //     .getCurrentUser()
+  //     .then((userdata) => {
+  //       if (userdata) {
+  //         dispatch(login(userdata));
+  //       } else {
+  //         logout();
+  //       }
+  //     })
+  //     .finally(() => setIsLoading(false));
+  // }, []);
+  
   useEffect(() => {
-    authService
-      .getCurrentUser()
-      .then((userdata) => {
-        if (userdata) {
-          dispatch(login(userdata));
-        } else {
-          logout();
-        }
-      })
-      .finally(() => setIsLoading(false));
-  }, []);
-
+  authService.getCurrentUser()
+    .then((userData) => {
+      if (userData) {
+        dispatch(login(userData));
+      } else {
+        dispatch(logout());
+      }
+    }).finally(() => setIsLoading(false));;
+}, []);
   return !isLoading ? (
     <>
       <Header />
-
-      <h1>Outlet</h1>
+      <main>
+        <Outlet />
+      </main>
 
       <Footer />
     </>
